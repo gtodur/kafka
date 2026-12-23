@@ -1,0 +1,6 @@
+dependencies {
+	// Spring's Kafka support: @KafkaListener to read, KafkaTemplate to write, and the transaction support
+	implementation 'org.springframework.boot:spring-boot-starter-kafka'
+	// JSON library (Jackson), for turning JSON into a CarEvent and back
+	implementation 'org.springframework.boot:spring-boot-starter-jackson'
+}

@@ -1,0 +1,17 @@
+dependencies {
+	// Kafka listener (@KafkaListener) and the JSON deserializer
+	implementation 'org.springframework.boot:spring-boot-starter-kafka'
+	implementation 'org.springframework.boot:spring-boot-starter-jackson'
+	// Read-only REST endpoints, so the results can be checked with HTTP requests
+	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+	// Plain SQL through JdbcClient, and the transaction support behind it
+	implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+	// Flyway owns this service's schema
+	implementation 'org.springframework.boot:spring-boot-starter-flyway'
+	implementation 'org.flywaydb:flyway-database-postgresql'
+	runtimeOnly 'org.postgresql:postgresql'
+	// Avro + Schema Registry: KafkaAvroSerializer / KafkaAvroDeserializer (from Confluent's Maven repo, see the root build.gradle)
+	implementation 'io.confluent:kafka-avro-serializer:8.0.0'
+	// Metrics: Actuator + Micrometer. /actuator/metrics lists them (step 7, monitoring)
+	implementation 'org.springframework.boot:spring-boot-starter-actuator'
+}

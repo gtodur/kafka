@@ -1,0 +1,12 @@
+{
+  "type": "record",
+  "name": "OrderCreated",
+  "namespace": "com.kafka.orders.avro",
+  "doc": "Version 1 of the order.created event.",
+  "fields": [
+    {"name": "orderId",    "type": "string"},
+    {"name": "customerId", "type": "string"},
+    {"name": "sku",        "type": "string"},
+    {"name": "quantity",   "type": "int"}
+  ]
+}

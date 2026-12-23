@@ -1,0 +1,6 @@
+dependencies {
+	// Spring's Kafka support: KafkaTemplate for sending
+	implementation 'org.springframework.boot:spring-boot-starter-kafka'
+	// A REST endpoint, so we can trigger a send with an HTTP request
+	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+}

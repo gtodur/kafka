@@ -1,0 +1,13 @@
+{
+  "type": "record",
+  "name": "OrderCreated",
+  "namespace": "com.kafka.orders.avro",
+  "doc": "Version 2: adds currency. The DEFAULT is what makes this a compatible change.",
+  "fields": [
+    {"name": "orderId",    "type": "string"},
+    {"name": "customerId", "type": "string"},
+    {"name": "sku",        "type": "string"},
+    {"name": "quantity",   "type": "int"},
+    {"name": "currency",   "type": "string", "default": "EUR"}
+  ]
+}

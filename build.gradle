@@ -1,0 +1,33 @@
+// Shared by both services: they are separate Spring Boot apps that only talk to each other through Kafka.
+plugins {
+	id 'org.springframework.boot' version '4.1.2' apply false
+	id 'io.spring.dependency-management' version '1.1.7' apply false
+}
+
+subprojects {
+	apply plugin: 'java'
+	apply plugin: 'org.springframework.boot'
+	apply plugin: 'io.spring.dependency-management'
+
+	group = 'com.kafka'
+	version = '0.0.1-SNAPSHOT'
+
+	java {
+		toolchain {
+			languageVersion = JavaLanguageVersion.of(21)
+		}
+	}
+
+	repositories {
+		mavenCentral()
+		// Confluent's serializers and registry client (order-pipeline, Avro). Only io.confluent artifacts come from here.
+		maven {
+			url = uri('https://packages.confluent.io/maven/')
+			content { includeGroupByRegex 'io\\.confluent.*' }
+		}
+	}
+
+	tasks.named('test') {
+		useJUnitPlatform()
+	}
+}

@@ -1,0 +1,14 @@
+{
+  "type": "record",
+  "name": "OrderCreated",
+  "namespace": "com.kafka.orders.avro",
+  "doc": "Version 3 (DELIBERATELY BREAKING, for the 6c experiment): adds channel WITHOUT a default. Under BACKWARD the registry rejects it.",
+  "fields": [
+    {"name": "orderId",    "type": "string"},
+    {"name": "customerId", "type": "string"},
+    {"name": "sku",        "type": "string"},
+    {"name": "quantity",   "type": "int"},
+    {"name": "currency",   "type": "string", "default": "EUR"},
+    {"name": "channel",    "type": "string"}
+  ]
+}

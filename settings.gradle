@@ -1,0 +1,13 @@
+rootProject.name = 'kafka'
+
+include 'producer-service'
+include 'consumer-service'
+include 'eos-service'
+
+// Prototype 1 (Stage 4). Modules live under order-pipeline/ but are plain top-level Gradle projects.
+include 'order-service'
+project(':order-service').projectDir = file('order-pipeline/order-service')
+include 'inventory-service'
+project(':inventory-service').projectDir = file('order-pipeline/inventory-service')
+include 'notification-service'
+project(':notification-service').projectDir = file('order-pipeline/notification-service')
